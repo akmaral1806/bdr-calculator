@@ -1,0 +1,99 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Финансовый калькулятор БДР</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192f49;background:#f2f5f9;font:14px Arial,sans-serif;font-variant-numeric:tabular-nums}button,input,select{font:inherit;color:inherit;cursor:pointer}button{background:none;border:none;padding:0}button:hover,summary:hover{color:#087d79}header,.line,summary,.title{display:flex;align-items:center;gap:12px}header{background:#122941;color:white;height:62px;padding:0 22px}header b{font-size:19px;letter-spacing:-.4px}header span{margin-left:auto;color:#c4d5e6;font-size:13px}#menu{color:white;border:1px solid #ffffff42;padding:6px;border-radius:8px;display:grid;place-items:center}#menu:hover{background:#30485f}main{display:flex;height:calc(100dvh - 62px)}aside{background:white;border-right:1px solid #dfe6ee;width:307px;flex:none;overflow:auto;padding:21px 17px}h2{font-size:17px;margin:0}p{color:#65768a;font-size:12px;line-height:1.55;margin:7px 0 16px}details{border-top:1px solid #e3e9ef;padding-bottom:5px}summary{font-weight:bold;cursor:pointer;padding:15px 0 10px;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:'›';margin-left:auto;font-size:19px;line-height:14px}details[open] summary:after{transform:rotate(90deg)}.field{padding:6px 0 10px;font-size:13px}.line{gap:5px;margin-top:6px}input,select,.unit{width:100%;min-width:0;height:34px;background:#fafbfd;border:1px solid #d7dfe9;border-radius:7px;padding:0 6px}input{cursor:text}.line>:nth-child(2){flex:0 0 56px}.line>:last-child{flex:0 0 108px}.unit{display:grid;place-items:center;color:#607388}input:focus,select:focus{outline:2px solid #19a998}.active input{background:#fff6d8;border-color:#e6c55f}.error small{display:block;color:#b53335;margin-top:5px}.error input{border-color:#b53335}section{flex:1;min-width:0;padding:20px;display:flex;flex-direction:column;gap:17px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.card,article{background:white;border:1px solid #dfe6ef;border-radius:14px;box-shadow:0 2px 4px #20345004}.card{position:relative;overflow:hidden;padding:15px 15px 0;font-size:13px;color:#51667c}.card strong{display:block;color:#142d46;font-size:clamp(18px,1.8vw,32px);letter-spacing:-.6px;margin:9px 0 6px;white-space:nowrap}.card svg{display:block;margin:7px -15px 0;width:calc(100% + 30px);height:32px}.card div{font-size:12px;min-height:16px}.good{color:#008064!important}.bad{color:#bd4147!important}.neutral{color:#8190a3}article{min-height:0;display:flex;flex-direction:column;overflow:hidden}.title{padding:17px 18px;justify-content:space-between}.title button{font-size:12px;border:1px solid #d7dfe9;border-radius:7px;padding:7px 10px}.scroll{overflow:auto;min-height:0;scrollbar-color:#b7c4d1 #f5f7fa}table{width:100%;border-spacing:0;font-size:13px;white-space:nowrap;text-align:right}td,th{height:36px;border-bottom:1px solid #e7ecf2;padding:0 12px}thead{position:sticky;top:0;z-index:4}thead th{background:#edf2f7;font-size:12px;height:31px}thead tr:first-child th{text-align:center;height:38px;font-size:13px}th:first-child{position:sticky;left:0;text-align:left!important;z-index:2;box-shadow:1px 0 #e0e6ee}thead tr+tr th:first-child{position:static;text-align:right!important}tbody th{background:white;font-weight:400;padding-left:40px}tbody .major th{padding-left:12px}.major>*{font-weight:700;background:#f6f8fc}.ratio>*{color:#52657e;font-size:12px}.ratio th{padding-left:28px}.total0{background:#f1faf6;color:#195e52}.total1{background:#f6f4ff;color:#56449c}.major .total0,thead .total0{background:#def4eb}.major .total1,thead .total1{background:#ece8ff}.major th button,thead button{display:inline-flex;align-items:center;gap:8px;font-weight:bold}.box{display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid #9aabbb;border-radius:5px;font:15px Arial;background:#ffffff8a}.major th span.gap{display:inline-block;width:26px}.profit>*{background:#e2eefb}footer{font-size:12px;color:#65768a;padding:12px 16px;line-height:1.5}.month{min-width:105px}td{min-width:95px}.total0,.total1{min-width:148px}td:hover{box-shadow:inset 0 0 0 50px #3375a00c}tbody tr:hover>*{background-color:#e7f2ff}
+@media(max-width:1180px){section{padding:12px;gap:12px}.cards{gap:7px}.card{padding:12px 9px 0}.card svg{margin-left:-9px;width:calc(100% + 18px)}aside{width:278px;padding:15px 12px}td,th{padding:0 8px}.total0,.total1{min-width:137px}table{font-size:12px}}
+@media(max-width:980px){aside{position:absolute;inset:62px auto 0 0;z-index:10;box-shadow:8px 0 22px #12294126}.cards{grid-template-columns:repeat(2,1fr)}header span{display:none}.card svg{height:18px}.title{padding:10px}.title h2{font-size:14px}.title button{font-size:11px}.card{font-size:12px}header{padding:0 12px}header b{font-size:16px}tbody th{max-width:155px;white-space:normal;padding:6px 5px 6px 18px;min-width:135px}.major th{padding-left:5px}.major th button{text-align:left}.box{flex:none}footer{font-size:11px;padding:6px}}
+thead tr:first-child th[colspan="13"]{text-align:left}thead button{position:sticky;left:var(--offset,230px)}thead tr:first-child th:first-child{z-index:5}</style>
+<header><button id="menu" aria-label="Показать или скрыть настройки" title="Настройки сценария"><svg width="20" height="20" stroke="currentColor" stroke-width="1.7"><path d="M2 4H18M2 10H18M2 16H18"/></svg></button><svg width="27" height="26" fill="#61ddc1"><rect y="14" width="6" height="11" rx="2"/><rect x="10" y="7" width="6" height="18" rx="2"/><rect x="20" width="6" height="25" rx="2"/></svg><b>Финансовый калькулятор БДР</b><span>БДР 2 за год &nbsp; / &nbsp; Сравнение с БДР 1</span></header>
+<main><aside><h2>Настройки сценария</h2><p>Введите изменение со знаком + или −. Выбранный месяц входит в расчёт. Очистите поле, чтобы вернуть исходное значение.</p><div id="form"></div><p>Ставки меняются в процентных пунктах. Например, 45% + 3 п.п. = 48%. Количество продаж округляется до целого. УСН — 7% от выручки.</p></aside>
+<section><div class="cards"></div><article><div class="title"><h2>Бюджет доходов и расходов</h2><button id="groups"></button></div><div class="scroll"><table></table></div><footer>Суммы в рублях. Изменение = БДР 2 − БДР 1. Для ставок и рентабельности разница указана в п.п.</footer></article></section></main>
+<script>
+const data={"3": [8000.0, 10000.0, 10000.0, 10000.0, 10000.0, 11000.0, 12000.0, 12000.0, 12000.0, 12000.0, 12000.0, 12000.0], "4": [180.0, 200.0, 200.0, 200.0, 200.0, 200.0, 200.0, 210.0, 220.0, 220.0, 220.0, 220.0], "7": [0.4, 0.4, 0.4, 0.4, 0.4, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45], "9": [0.05, 0.05, 0.05, 0.05, 0.04, 0.04, 0.04, 0.04, 0.04, 0.05, 0.05, 0.05], "11": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1], "13": [0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02], "17": [100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0], "18": [50000.0, 50000.0, 50000.0, 50000.0, 50000.0, 50000.0, 50000.0, 50000.0, 50000.0, 50000.0, 50000.0, 50000.0], "19": [7000.0, 7000.0, 7000.0, 7000.0, 7000.0, 7000.0, 7000.0, 7000.0, 7000.0, 7000.0, 7000.0, 7000.0], "20": [20000.0, 20000.0, 20000.0, 20000.0, 20000.0, 20000.0, 20000.0, 20000.0, 20000.0, 20000.0, 20000.0, 20000.0], "21": [200000.0, 200000.0, 200000.0, 200000.0, 200000.0, 200000.0, 200000.0, 200000.0, 200000.0, 200000.0, 200000.0, 200000.0], "22": [40000.0, 40000.0, 40000.0, 40000.0, 40000.0, 40000.0, 40000.0, 40000.0, 40000.0, 40000.0, 40000.0, 40000.0], "26": [5000.0, 5000.0, 5000.0, 5000.0, 5000.0, 5000.0, 5000.0, 5000.0, 5000.0, 5000.0, 5000.0, 5000.0], "29": [0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07]};
+const $=q=>document.querySelector(q), months='Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь'.split(' ');
+const names=['','','Выручка','Средний чек','Количество продаж','Переменные расходы','Себестоимость','Доля себестоимости','Логистика','Доля логистики','ЗП + налоги ЗП','Доля ЗП с налогами','Эквайринг','Ставка эквайринга','Маржинальный доход','Маржинальность','Прямые постоянные','ЗП (оклады) + налоги','Аренда','К/У','Коммерческие','Реклама онлайн','Реклама офлайн','Валовая прибыль','Рентабельность по ВП','Доходы ниже EBITDA','Проценты по депозитам','Расходы ниже EBITDA','Налог УСН','Ставка УСН','Чистая прибыль','Рентабельность по ЧП'];
+const blocks={2:4,5:13,16:22,25:26,27:29}, inputs={2:[3,4],5:[7,9,11,13],16:[17,18,19,20,21,22],25:[26]},rate=i=>[7,9,11,13,15,24,29,31].includes(i),rows=Array.from({length:30},(_,i)=>i+2);
+const open=new Set(), wide=[false,false],controls={};
+$('aside').hidden=innerWidth<=980;
+$('#menu').onclick=()=>$('aside').hidden=!$('aside').hidden;
+for(const [group,ids] of Object.entries(inputs)){
+const panel=document.createElement('details');panel.open=group<16;
+panel.innerHTML='<summary>'+names[group]+'</summary>';$('#form').append(panel);
+for(const i of ids){
+const field=document.createElement('div'), label=names[rate(i)?i-1:i],unit=i===4?'шт.':rate(i)?'п.п.':'₽';
+field.className='field';
+field.innerHTML='<label for="v'+i+'">'+label+'</label><div class="line"><input id="v'+i+'" inputmode="decimal" autocomplete="off" placeholder="0">'+(rate(i)||i===26?'<span class="unit">'+unit+'</span>':'<select aria-label="Единица изменения — '+label+'"><option>'+unit+'</option><option>%</option></select>')+'<select aria-label="Период — '+label+'"><option>Весь год</option>'+months.map(m=>'<option>'+m+'</option>').join('')+'</select></div><small></small>';
+panel.append(field);controls[i]=field;
+}}
+const div=(a,b)=>b?a/b:null;
+function calculate(edit){
+const rules={};
+if(edit)for(const [key,f] of Object.entries(controls)){
+ const i=+key,line=f.children[1].children,raw=line[0].value.replace(/\s/g,'').replace(',','.').replace('−','-'),val=Number(raw),start=Math.max(0,line[2].selectedIndex-1),rel=line[1].value==='%';
+ const fn=(v,m)=>m<start?v:rel?v*(1+val/100):v+val/(rate(i)?100:1);
+ let msg=raw&&!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(raw)?'Введите число':i===4&&!rel&&!Number.isInteger(val)?'Укажите целое число продаж':data[i].map(fn).some(v=>v< -1e-10||v>1e12)?'Проверьте величину изменения':'';
+ f.className='field'+(msg?' error':val?' active':'');f.lastChild.textContent=msg?msg+'. Использован исходный ряд.':'';
+ if(!msg)rules[i]=fn;
+}
+const a=months.map((_,m)=>{
+ const x=[];
+ for(const [k,v] of Object.entries(data))x[k]=rules[k]?Math.max(0,rules[k](v[m],m)):v[m];
+ x[4]=Math.round(x[4]);x[2]=x[3]*x[4];
+ for(const j of [6,8,10,12,28])x[j]=x[2]*x[j+1];
+ x[5]=-x[6]-x[8]-x[10]-x[12];x[14]=x[2]+x[5];x[16]=-x.slice(17,23).reduce((a,b)=>a+b,0);x[23]=x[14]+x[16];x[25]=x[26];x[27]=-x[28];x[30]=x[23]+x[25]+x[27];
+ for(const j of [15,24,31])x[j]=div(x[j-1],x[2]);return x;
+});
+const y=[];for(const i of rows)y[i]=a.reduce((s,x)=>s+x[i],0);
+y[3]=div(y[2],y[4]);for(const i of rows)if(rate(i))y[i]=i===29?data[29][0]:div(y[i-1],y[2]);
+return [...a,y];
+}
+const base=calculate(false);
+const number=(n,d=0)=>n.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d}).replace('-','−');
+function fmt(v,i,delta=false){
+ if(v==null)return '—';
+ let z=rate(i)?v*100:v,d=rate(i)?2:0;
+ if(Math.abs(z)<0.5*10**(-d))z=0;
+ return (delta&&z>0?'+':'')+number(z,d)+(rate(i)?delta?' п.п.':'%':'');
+}
+function diff(a,b,i){
+const x=a[12][i],y=b[12][i],z=x==null||y==null?null:y-x;
+const inv=[6,7,8,9,10,11,12,13,17,18,19,20,21,22,28,29].includes(i)?-1:1;
+const rel=rate(i)||z==null||!x?'—':fmt(z/x,15,false).replace(/^([1-9]|0,0[1-9]|0,[1-9])/,'+$1');
+return [fmt(z,i,true),rel,z==null||Math.abs(z)<(rate(i)?.00005:.5)?'neutral':z*inv>0?'good':'bad'];
+}
+function spark(arr,i){
+const values=arr.slice(0,12).map(x=>x[i]),lo=Math.min(...values),hi=Math.max(...values),c=[2,30].includes(i)?'#0b9986':'#8063ce';
+const points=values.map((n,j)=>j*20+','+(26-21*(n-lo)/(hi-lo||1))).join(' ');
+return '<svg viewBox="0 0 220 32" preserveAspectRatio="none"><title>БДР 2 по месяцам · '+values.map((n,j)=>months[j]+' '+fmt(n,i)).join(' · ')+'</title><polygon points="0,32 '+points+' 220,32" fill="'+c+'" opacity=".10"/><polyline points="'+points+'" stroke="'+c+'" stroke-width="1.8" fill="none"/></svg>';
+}
+const box=state=>'<span class="box">'+(state?'−':'+')+'</span>';
+function draw(){
+const b=calculate(true),sets=[base,b],scroll=$('.scroll'),sx=scroll.scrollLeft,sy=scroll.scrollTop;
+$('.cards').innerHTML=[2,30,31,15].map(i=>{
+const [z,r,cl]=diff(base,b,i);
+return '<div class="card">'+names[i]+'<strong>'+fmt(b[12][i],i)+(rate(i)?'':' ₽')+'</strong><div class="'+cl+'">'+(cl==='neutral'&&z!=='—'?'Без изменений':z+(rate(i)||z==='—'?'':' ₽ &nbsp;·&nbsp; '+r))+'</div>'+spark(b,i)+'</div>';
+}).join('');
+$('#groups').textContent=open.size===5?'Свернуть статьи':'Раскрыть статьи';
+let h='<thead><tr><th rowspan="2">Статья</th>';
+wide.forEach((v,k)=>h+='<th class="total'+k+'" colspan="'+(v?13:1)+'"><button aria-expanded="'+v+'" data-k="'+k+'">'+box(v)+'БДР '+(k+1)+(k?' (изменённый)':' (исходник)')+'</button></th>');
+h+='<th colspan="2">Изменение</th></tr><tr>';
+wide.forEach((v,k)=>h+=(v?months.map(m=>'<th class="month">'+m+'</th>').join(''):'')+'<th class="total'+k+'">Итого</th>');
+h+='<th>Абс. / п.п.</th><th>%</th></tr></thead><tbody>';
+for(const i of rows){
+ if(Object.keys(blocks).some(j=>i>+j&&i<=blocks[j]&&!open.has(+j)))continue;
+ const major=blocks[i]||[14,23,30].includes(i),[z,r,cl]=diff(base,b,i);
+ h+='<tr id="row'+i+'" class="'+(major?'major':rate(i)?'ratio':'')+(i===30?' profit':'')+'"><th>'+(blocks[i]?'<button data-i="'+i+'" aria-expanded="'+open.has(i)+'">'+box(open.has(i))+names[i]+'</button>':(major?'<span class="gap"></span>':'')+names[i])+'</th>';
+ sets.forEach((s,k)=>{if(wide[k])h+=s.slice(0,12).map(x=>'<td>'+fmt(x[i],i)+'</td>').join('');h+='<td class="total'+k+'">'+fmt(s[12][i],i)+'</td>'});
+ h+='<td class="'+cl+'">'+z+'</td><td class="'+cl+'">'+r+'</td></tr>';
+}
+$('table').innerHTML=h+'</tbody>';$('table').style.setProperty('--offset',($('thead th').offsetWidth+10)+'px');scroll.scrollLeft=sx;scroll.scrollTop=sy;
+}
+$('table').onclick=e=>{
+ const btn=e.target.closest('button');if(!btn)return;
+ const {k,i}=btn.dataset;
+ if(k!=null)wide[k]=!wide[k];else if(open.has(+i))open.delete(+i);else open.add(+i);
+ draw();
+ if(k!=null){const t=$('.scroll');t.scrollLeft=k==='1'&&wide[1]?$('thead th.total0').offsetWidth:0;}
+};
+$('#groups').onclick=()=>{if(open.size===5)open.clear();else Object.keys(blocks).forEach(i=>open.add(+i));draw()};
+$('#form').oninput=draw;$('#form').onchange=draw;draw();
+</script></html>
